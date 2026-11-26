@@ -142,10 +142,6 @@ ZMK_HOLD_TAP(rpi, bindings = <&kp>, <&kp>; flavor = "tap-preferred";
 ZMK_HOLD_TAP(long_hold, bindings = <&kp>, <&kp>; flavor = "tap-preferred";
              tapping-term-ms = <250>;)
 
-// Tap: next workspace | Hold: super.
-ZMK_HOLD_TAP(super_thumb, bindings = <&kp>, <&kp>; flavor = "hold-preferred";
-             tapping-term-ms = <200>; quick-tap-ms = <QUICK_TAP_MS>;)
-
 // Alt+Tab swapper, requires tri-state module.
 ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
               ignored-key-positions = <LT2 RT2 RM1 RM2 RM3>;)
@@ -213,8 +209,8 @@ ZMK_MACRO(leader_sft, bindings = <&sk LSHFT &leader>;)
 #define NEXT_COL     &kp LG(RIGHT)                 // Move application right 1 columnn on same monitor
 #define SCRSHOT      &kp RG(RS(PRINTSCREEN))       // Take a system screenshot
 #define LAUNCHER     &kp LG(SPACE)                 // Toggle app launcher
-#define CLIP_HIST    &long_hold LG(V) LS(LC(C))    // Tap: terminal copy | Hold: clipboard history
-#define SUPER_WS     &super_thumb LGUI LG(TAB)     // Tap: next workspace | Hold: super
+#define CLIP_HIST    &long_hold LG(V) LS(LC(C))    // Tap: terminal stop command | Hold: clipboard history
+#define SCRATCHPADS  &long_hold LG(LC(GRAVE)) LG(GRAVE) // Tap: Terminal Scratchpad | Hold: Zen Scratchpad
 
 &soft_off {
   hold-time-ms = <2000>; // Only turn off it the key is held for 2 seconds or longer.
@@ -230,11 +226,11 @@ ZMK_LAYER(Base,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤                             ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &kp TAB       &kp Q         &kp W         &kp E         &kp R         &kp T                                       &kp Y         &kp U         &kp I         &kp O         &kp P          &kp MINUS
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤                             ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    SUPER_WS      &hml LALT A   &hml LGUI S   &hml LCTRL D  &hml LSHFT F  &kp G                                       &kp H         &hmr RSHFT J  &hmr RCTRL K  &hmr RGUI L   &hmr RALT SEMI &kp SQT
+    LAUNCHER      &hml LALT A   &hml LGUI S   &hml LCTRL D  &hml LSHFT F  &kp G                                       &kp H         &hmr RSHFT J  &hmr RCTRL K  &hmr RGUI L   &hmr RALT SEMI &kp SQT
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────╮ ╭─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    LAUNCHER     &kp Z         &kp X         &kp C         &kp V         &kp B         &kp LBKT        &kp RBKT      &kp N         &kp M         &kp COMMA     &kp DOT       &kp FSLH       &kp EQUAL
+    MAGIC_SHIFT   &kp Z         &kp X         &kp C         &kp V         &kp B         &kp LBKT        &kp RBKT      &kp N         &kp M         &kp COMMA     &kp DOT       &kp FSLH       &kp EQUAL
 //╰─────────────┴─────────────┴─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┴─────────────┴─────────────╯
-                                              COPY_CUT      SMART_NUM     &kp DEL       &lt FN RET      &lt_spc NAV 0 &bs_del       MAGIC_SHIFT    CLIP_HIST
+                                              COPY_CUT      SMART_NUM     &kp DEL       &lt FN RET      &lt_spc NAV 0 &bs_del       SCRATCHPADS    CLIP_HIST
 //                                          ╰─────────────┴─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────┴─────────────╯
 )
 
